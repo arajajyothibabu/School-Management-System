@@ -12,8 +12,8 @@
 <?php
 if(isset($_POST['login']))
 {
-	$username = $_POST['username'];
-	$password = $_POST['password'];
+	$username = mysql_prep($_POST['username']);
+	$password = mysql_prep($_POST['password']);
 	$queryresult = mysql_query("select * from users where username = '$username' and password = '$password'") or die(mysql_error());
 			if (mysql_num_rows($queryresult) == 1) {
 				// username/password authenticated
